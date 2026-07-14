@@ -1,0 +1,443 @@
+<style>
+  :root {
+    --bg: #f5f7f9;
+    --surface: #ffffff;
+    --surface-2: #eceff4;
+    --border: #dde2e9;
+    --border-strong: #c7cfda;
+    --ink: #171c24;
+    --ink-2: #59647a;
+    --ink-3: #8a94a6;
+    --accent: #0d8e86;
+    --accent-ink: #06635d;
+    --accent-weak: #daefec;
+    --good: #1a7f45;
+    --good-weak: #e2f3e8;
+    --warn: #a86413;
+    --warn-weak: #f6ecd7;
+    --bad: #c23b2b;
+    --bad-weak: #f8e3df;
+    --shadow: 0 1px 2px rgba(20,28,40,.05), 0 8px 24px -12px rgba(20,28,40,.18);
+    --mono: ui-monospace, "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", monospace;
+    --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    --display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1218;
+      --surface: #161b23;
+      --surface-2: #1c232d;
+      --border: #29313d;
+      --border-strong: #3a4453;
+      --ink: #e8ecf2;
+      --ink-2: #a4afbe;
+      --ink-3: #6d788a;
+      --accent: #2fd4c6;
+      --accent-ink: #7fe7dd;
+      --accent-weak: #123330;
+      --good: #57c88a;
+      --good-weak: #14301f;
+      --warn: #e0b256;
+      --warn-weak: #33280f;
+      --bad: #f0796a;
+      --bad-weak: #331914;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -16px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f5f7f9; --surface: #ffffff; --surface-2: #eceff4; --border: #dde2e9;
+    --border-strong: #c7cfda; --ink: #171c24; --ink-2: #59647a; --ink-3: #8a94a6;
+    --accent: #0d8e86; --accent-ink: #06635d; --accent-weak: #daefec;
+    --good: #1a7f45; --good-weak: #e2f3e8; --warn: #a86413; --warn-weak: #f6ecd7;
+    --bad: #c23b2b; --bad-weak: #f8e3df;
+    --shadow: 0 1px 2px rgba(20,28,40,.05), 0 8px 24px -12px rgba(20,28,40,.18);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1218; --surface: #161b23; --surface-2: #1c232d; --border: #29313d;
+    --border-strong: #3a4453; --ink: #e8ecf2; --ink-2: #a4afbe; --ink-3: #6d788a;
+    --accent: #2fd4c6; --accent-ink: #7fe7dd; --accent-weak: #123330;
+    --good: #57c88a; --good-weak: #14301f; --warn: #e0b256; --warn-weak: #33280f;
+    --bad: #f0796a; --bad-weak: #331914;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px -16px rgba(0,0,0,.6);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: clamp(20px, 4vw, 52px) clamp(16px, 4vw, 40px) 72px; }
+
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent-ink); font-weight: 600;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(28px, 5vw, 42px); line-height: 1.08; margin: 10px 0 8px;
+    letter-spacing: -.02em; text-wrap: balance;
+  }
+  .lede { color: var(--ink-2); font-size: clamp(15px, 1.7vw, 18px); max-width: 60ch; margin: 0; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-2);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px 11px;
+  }
+
+  h2 {
+    font-family: var(--display); font-size: clamp(19px, 2.4vw, 23px); font-weight: 650;
+    letter-spacing: -.01em; margin: 0 0 4px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  h2 .n {
+    font-family: var(--mono); font-size: 13px; color: var(--accent);
+    font-weight: 600; letter-spacing: .05em;
+  }
+  section { margin-top: clamp(38px, 6vw, 60px); }
+  .sec-sub { color: var(--ink-2); margin: 0 0 20px; max-width: 66ch; }
+  .rule { height: 1px; background: var(--border); border: 0; margin: 0 0 22px; }
+
+  /* pipeline */
+  .pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .stage {
+    position: relative; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 13px; box-shadow: var(--shadow);
+  }
+  .stage .s-n { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+  .stage .s-t { font-weight: 650; margin: 3px 0 6px; font-size: 15px; }
+  .stage .s-d { font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+  .stage .s-out {
+    font-family: var(--mono); font-size: 11.5px; color: var(--accent-ink);
+    margin-top: 9px; display: inline-block; background: var(--accent-weak);
+    padding: 2px 7px; border-radius: 6px;
+  }
+  .stage.ext { border-style: dashed; border-color: var(--border-strong); }
+  .stage.ext .s-out { color: var(--warn); background: var(--warn-weak); }
+
+  /* generic cards grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 17px; box-shadow: var(--shadow);
+  }
+  .card h3 { margin: 0 0 3px; font-size: 15.5px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+  .card .tab-tag {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+    border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; font-weight: 500;
+  }
+  .card p { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
+  .card ul { margin: 9px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .card li { font-size: 13px; color: var(--ink); padding-left: 16px; position: relative; }
+  .card li::before {
+    content: ""; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px;
+    border-radius: 50%; background: var(--accent);
+  }
+  .card li b { font-weight: 600; }
+  kbd {
+    font-family: var(--mono); font-size: 11.5px; background: var(--surface-2);
+    border: 1px solid var(--border-strong); border-bottom-width: 2px; border-radius: 5px;
+    padding: 1px 6px; color: var(--ink); white-space: nowrap;
+  }
+
+  /* code / format blocks */
+  .code {
+    font-family: var(--mono); font-size: 13px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+    overflow-x: auto; box-shadow: var(--shadow); color: var(--ink);
+  }
+  .code .c { color: var(--ink-3); }
+  .code .k { color: var(--accent-ink); font-weight: 600; }
+  .code .p { color: var(--warn); }
+  .fmt-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .fmt-label { font-family: var(--mono); font-size: 12px; color: var(--ink-2); margin: 0 0 7px; letter-spacing: .02em; }
+
+  /* tree */
+  .tree { font-family: var(--mono); font-size: 12.5px; line-height: 1.8; color: var(--ink); }
+  .tree .dir { color: var(--accent-ink); font-weight: 600; }
+  .tree .cm { color: var(--ink-3); }
+
+  /* workflow steps */
+  .steps { display: flex; flex-direction: column; gap: 2px; counter-reset: step; }
+  .step {
+    display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: 0; }
+  .step .num {
+    counter-increment: step; font-family: var(--mono); font-weight: 700; font-size: 14px;
+    width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+    background: var(--accent-weak); color: var(--accent-ink);
+  }
+  .step .num::before { content: counter(step, decimal-leading-zero); }
+  .step .st-t { font-weight: 600; font-size: 14.5px; }
+  .step .st-d { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+  .step .st-d code, .card li code, .card p code, td code {
+    font-family: var(--mono); font-size: 12px; background: var(--surface-2);
+    padding: 1px 5px; border-radius: 4px; color: var(--ink);
+  }
+
+  /* status legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    font-size: 12.5px; font-weight: 600; padding: 4px 11px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .pill.good { background: var(--good-weak); color: var(--good); }
+  .pill.warn { background: var(--warn-weak); color: var(--warn); }
+  .pill.bad { background: var(--bad-weak); color: var(--bad); }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+  /* table */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 520px; background: var(--surface); }
+  th, td { text-align: left; padding: 11px 15px; vertical-align: top; }
+  th {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--ink-2); background: var(--surface-2); font-weight: 600;
+  }
+  td { border-top: 1px solid var(--border); color: var(--ink-2); }
+  td:first-child { color: var(--ink); font-weight: 500; width: 40%; }
+
+  .callout {
+    display: flex; gap: 12px; background: var(--warn-weak);
+    border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+    border-radius: 11px; padding: 13px 16px; font-size: 13.5px; color: var(--ink);
+  }
+  .callout b { color: var(--warn); }
+  .callout .ic { font-size: 17px; line-height: 1.3; }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border);
+    font-size: 12.5px; color: var(--ink-3); font-family: var(--mono); }
+
+  @media (max-width: 720px) {
+    .pipe { grid-template-columns: repeat(2, 1fr); }
+    .step { grid-template-columns: 34px 1fr; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Шпаргалка · локальный десктоп-софт</div>
+    <h1>YouTube Slideshow Studio</h1>
+    <p class="lede">Один софт для сборки слайдовых видео: от сценария до готового проекта CapCut. Всё хранится по проектам — ничего не теряется между четырьмя бывшими программами.</p>
+    <div class="meta-row">
+      <span class="chip">python run.py</span>
+      <span class="chip">Voicer API · картинки</span>
+      <span class="chip">ffmpeg + capcut-cli</span>
+      <span class="chip">база: D:\Ai Photo</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="n">01</span> Пайплайн</h2>
+    <p class="sec-sub">Пять этапов слева направо. Каждый наполняет свою папку внутри проекта — так видно, что уже сделано, а что ждёт.</p>
+    <div class="pipe">
+      <div class="stage">
+        <div class="s-n">этап 1</div>
+        <div class="s-t">Сценарий</div>
+        <div class="s-d">Тайминги и промпты, одна строка на слот.</div>
+        <span class="s-out">prompts.txt</span>
+      </div>
+      <div class="stage">
+        <div class="s-n">этап 2</div>
+        <div class="s-t">Картинки</div>
+        <div class="s-d">Генерация через Voicer API в несколько потоков.</div>
+        <span class="s-out">images/</span>
+      </div>
+      <div class="stage ext">
+        <div class="s-n">этап 3 · внешне</div>
+        <div class="s-t">Оживление</div>
+        <div class="s-d">Veo 3 своим софтом, mp4 кладёшь сам.</div>
+        <span class="s-out">videos/</span>
+      </div>
+      <div class="stage">
+        <div class="s-n">этап 4</div>
+        <div class="s-t">Тайминг</div>
+        <div class="s-d">Сборка тайминга из сценария.</div>
+        <span class="s-out">timing.json</span>
+      </div>
+      <div class="stage">
+        <div class="s-n">этап 5</div>
+        <div class="s-t">Сборка</div>
+        <div class="s-d">Раскладка по таймлайну в проект CapCut.</div>
+        <span class="s-out">CapCut</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span> Как устроен проект</h2>
+    <p class="sec-sub">Один проект — одна папка. Приложение само создаёт структуру; ты только наполняешь.</p>
+    <div class="code tree">
+<span class="dir">D:\Ai Photo\</span><br>
+&nbsp;&nbsp;└─ <span class="dir">Росток\</span>&nbsp;&nbsp;<span class="cm"># проект = папка</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;prompts.txt&nbsp;&nbsp;&nbsp;<span class="cm"># сценарий: тайминги + промпты</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;timing.json&nbsp;&nbsp;&nbsp;<span class="cm"># сгенерированный тайминг</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;project.json&nbsp;&nbsp;<span class="cm"># метаданные (имя проекта CapCut)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">images\</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># сгенерированные картинки</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">videos\</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># оживление из Veo (кладёшь сам)</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="dir">clips\</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># клипы ffmpeg + manifest</span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span> Экраны приложения</h2>
+    <p class="sec-sub">Слева — список проектов и кнопки «Новый / Обновить / Удалить». Справа — вкладки по этапам.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Обзор <span class="tab-tag">дашборд</span></h3>
+        <p>Таблица всех слотов: время, длительность, есть ли картинка и видео, готовность.</p>
+        <ul>
+          <li>Зелёная строка — <b>готов</b>, красная — <b>нет медиа</b></li>
+          <li>Сводка снизу: сколько готово / ждут</li>
+          <li>Кнопки открытия <code>images/</code>, <code>videos/</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Сценарий <span class="tab-tag">1</span></h3>
+        <p>Редактор <code>prompts.txt</code> прямо в окне.</p>
+        <ul>
+          <li><b>Сохранить</b> — записать и сразу проверить</li>
+          <li><b>Проверить формат</b> — покажет ошибку со строкой</li>
+          <li>Один файл кормит и картинки, и тайминг</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Картинки <span class="tab-tag">2</span></h3>
+        <p>Генерация через Voicer API. Модель по умолчанию — <b>Flower · Nano Banana 2</b>.</p>
+        <ul>
+          <li><b>Недостающие</b> — только для пустых слотов</li>
+          <li><b>Все заново</b> — перегенерировать всё</li>
+          <li>Модель, соотношение, seed, потоки (1–5)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Видео (Veo) <span class="tab-tag">3</span></h3>
+        <p>Оживление — внешним софтом. mp4 кладёшь в <code>videos/</code>.</p>
+        <ul>
+          <li>Имя с номером сцены (<code>002-…</code>) → свой слот</li>
+          <li>Есть и картинка, и видео → берётся <b>видео</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Тайминг <span class="tab-tag">4</span></h3>
+        <p>Кнопка <b>Собрать timing.json</b> из сценария.</p>
+        <ul>
+          <li>Нужен для финальной сборки</li>
+          <li>Пересобирай после правок сценария</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Сборка → CapCut <span class="tab-tag">5</span></h3>
+        <p>Раскладка медиа по таймлайну в проект CapCut.</p>
+        <ul>
+          <li>Индикатор зависимостей (ffmpeg / capcut-cli)</li>
+          <li><b>Частичная сборка</b> — заглушки для пустых слотов</li>
+          <li>Озвучка и субтитры проекта сохраняются</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:16px" class="legend">
+      <span class="pill good"><span class="dot"></span>готов — есть картинка или видео</span>
+      <span class="pill bad"><span class="dot"></span>нет медиа — слот пустой</span>
+      <span class="pill warn"><span class="dot"></span>заглушка — чёрный кадр при частичной сборке</span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span> Форматы</h2>
+    <hr class="rule">
+    <div class="fmt-grid">
+      <div>
+        <p class="fmt-label">prompts.txt — одна строка на слот</p>
+        <div class="code">
+<span class="k">MM:SS</span> - <span class="k">MM:SS</span> <span class="p">|</span> текст промпта<br>
+<span class="c"># пустые строки и строки на # игнорируются</span><br>
+00:00 - 00:06 <span class="p">|</span> cinematic sunrise over a foggy forest<br>
+00:06 - 00:14 <span class="p">|</span> a lone wanderer on a mountain trail<br>
+1:02:03 - 1:02:40 <span class="p">|</span> <span class="c">часы — для роликов длиннее часа</span>
+        </div>
+      </div>
+      <div>
+        <p class="fmt-label">имя картинки — номер сцены в _NNN_</p>
+        <div class="code">Росток<span class="k">_003_</span>142530.png&nbsp;&nbsp;<span class="c"># _003_ = слот №3</span></div>
+      </div>
+      <div>
+        <p class="fmt-label">timing.json</p>
+        <div class="code">[{ <span class="k">"index"</span>: 1, <span class="k">"start"</span>: 0.0, <span class="k">"end"</span>: 6.0, <span class="k">"duration"</span>: 6.0, <span class="k">"text"</span>: "…" }]</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span> Рабочий цикл</h2>
+    <p class="sec-sub">Порядок от нового проекта до готового монтажа.</p>
+    <div class="steps">
+      <div class="step"><div class="num"></div><div><div class="st-t">Новый проект</div><div class="st-d">Кнопка <b>Новый</b> слева → задать имя. Создаётся папка со всей структурой.</div></div></div>
+      <div class="step"><div class="num"></div><div><div class="st-t">Сценарий</div><div class="st-d">Вкладка <b>Сценарий</b>: вставить тайминги+промпты, <b>Сохранить</b>.</div></div></div>
+      <div class="step"><div class="num"></div><div><div class="st-t">Картинки</div><div class="st-d">Вкладка <b>Картинки</b> → <b>Сгенерировать недостающие</b>.</div></div></div>
+      <div class="step"><div class="num"></div><div><div class="st-t">Оживление (по желанию)</div><div class="st-d">Оживить кадры внешним софтом, mp4 сложить в <code>videos/</code>.</div></div></div>
+      <div class="step"><div class="num"></div><div><div class="st-t">Тайминг</div><div class="st-d">Вкладка <b>Тайминг</b> → <b>Собрать timing.json</b>.</div></div></div>
+      <div class="step"><div class="num"></div><div><div class="st-t">Проверка</div><div class="st-d">Вкладка <b>Обзор</b>: все слоты должны быть «готов».</div></div></div>
+      <div class="step"><div class="num"></div><div><div class="st-t">Сборка</div><div class="st-d">Вкладка <b>Сборка</b>: выбрать проект CapCut → <b>Собрать таймлайн</b>.</div></div></div>
+      <div class="step"><div class="num"></div><div><div class="st-t">Монтаж</div><div class="st-d">Открыть CapCut и довести ролик руками.</div></div></div>
+    </div>
+    <div class="callout" style="margin-top:20px">
+      <span class="ic">⚠️</span>
+      <div><b>Закрывай CapCut перед сборкой</b> — иначе он перезапишет файлы проекта. Если после сборки в списке 00:00 — перезапусти CapCut, он кэширует длительность.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span> Горячие клавиши в полях</h2>
+    <p class="sec-sub">Работают при любой раскладке (диспетчеризация по клавише, а не по букве) — плюс контекстное меню по правой кнопке.</p>
+    <div class="grid">
+      <div class="card"><h3>Вставить</h3><p><kbd>Ctrl</kbd> + <kbd>V</kbd> &nbsp;·&nbsp; <kbd>Shift</kbd> + <kbd>Insert</kbd></p></div>
+      <div class="card"><h3>Копировать / Вырезать</h3><p><kbd>Ctrl</kbd> + <kbd>C</kbd> &nbsp;·&nbsp; <kbd>Ctrl</kbd> + <kbd>X</kbd></p></div>
+      <div class="card"><h3>Выделить всё / Отменить</h3><p><kbd>Ctrl</kbd> + <kbd>A</kbd> &nbsp;·&nbsp; <kbd>Ctrl</kbd> + <kbd>Z</kbd></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span> Установка и зависимости</h2>
+    <hr class="rule">
+    <div class="fmt-grid">
+      <div>
+        <p class="fmt-label">запуск</p>
+        <div class="code"><span class="c"># Python 3.10+ (tkinter входит в стандартную поставку)</span><br>pip install -r requirements.txt<br>python run.py</div>
+      </div>
+      <div>
+        <p class="fmt-label">для финальной сборки в CapCut</p>
+        <div class="code"><span class="c"># уже есть: ffmpeg, ffprobe, node, npm, CapCut</span><br>npm install -g capcut-cli&nbsp;&nbsp;<span class="c"># не хватает только этого</span></div>
+      </div>
+      <div>
+        <p class="fmt-label">сборка в один exe (по желанию)</p>
+        <div class="code">pip install pyinstaller<br>python build_exe.py&nbsp;&nbsp;<span class="c"># → dist\YouTubeSlideshowStudio.exe</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">08</span> Диагностика</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Симптом</th><th>Причина и решение</th></tr></thead>
+        <tbody>
+          <tr><td>«Укажите X-API-Key»</td><td>Ключ не введён → <code>⚙ Настройки API</code></td></tr>
+          <tr><td>Ошибка 403 при генерации</td><td>Нет активной подписки на картинки в Voicer</td></tr>
+          <tr><td>Ошибка 429 при генерации</td><td>Лимит (макс 5 одновременных) — уменьши «Потоков» или подожди</td></tr>
+          <tr><td>«capcut-cli не найден»</td><td><code>npm install -g capcut-cli</code></td></tr>
+          <tr><td>В CapCut проект показывает 00:00</td><td>Перезапусти CapCut — он кэширует список черновиков</td></tr>
+          <tr><td>Видео встало не в тот слот</td><td>Проверь номер в имени файла или переключи матчинг на <code>by_number</code></td></tr>
+          <tr><td>«Не хватает медиа для N слотов»</td><td>Включи «Частичная сборка» или догенерируй картинки</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>YouTube Slideshow Studio — шпаргалка · держи открытой рядом с приложением</footer>
+
+</div>
